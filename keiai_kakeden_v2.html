@@ -1,0 +1,368 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1a3a5c;--navy2:#2a5080;
+  --blue:#1a5c8a;--blue2:#2272aa;--blue-bg:#edf4fa;--blue-bd:#a8cce0;--blue-text:#0d3a5c;
+  --gold:#c9a23d;--bg:#f4f6f8;--white:#fff;
+  --text:#1a1a1a;--muted:#666;--border:#d8dde3;
+  --red-bg:#fdf0f0;--red-bd:#f5c0c0;--red-text:#8b1c1c;
+  --green:#1a5c35;--green-bg:#edf7f2;--green-bd:#a8d9be;--green-text:#1a5c35;
+  --amber-bg:#fdf6e3;--amber-bd:#f0d58c;--amber-text:#7a5200;
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.banner{background:var(--navy);color:#fff;border-radius:12px;padding:18px 22px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.banner-badge{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.07em;display:inline-block;margin-bottom:6px}
+.banner-title{font-size:18px;font-weight:700;margin-bottom:3px}
+.banner-sub{font-size:11px;opacity:.75}
+.banner-right{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bchip{background:rgba(255,255,255,.1);border-radius:7px;padding:7px 12px;text-align:center;min-width:95px}
+.bchip-val{font-size:13px;font-weight:700;display:block}
+.bchip-lbl{font-size:10px;opacity:.7;display:block;margin-top:1px}
+details{background:var(--white);border-radius:10px;border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+summary{padding:12px 18px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::marker{display:none}
+details[open] summary{border-bottom:1px solid var(--border)}
+.sec-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;font-weight:700}
+.sec-title{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--navy)}
+.chevron{margin-left:auto;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.chevron svg{transition:transform .25s}
+details[open] .chevron svg{transform:rotate(180deg)}
+.sec-bd{padding:14px 18px}
+.matrix{width:100%;border-collapse:collapse}
+.matrix th{font-size:10px;font-weight:700;color:var(--muted);padding:7px 10px;text-align:left;border-bottom:2px solid var(--border);white-space:nowrap}
+.matrix td{padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:top;line-height:1.6}
+.matrix tr:last-child td{border-bottom:none}
+.matrix tr:hover td{background:#f8fafc}
+.tbadge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.hit{color:var(--green-text);background:var(--green-bg);border:1px solid var(--green-bd);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700;white-space:nowrap}
+.miss{color:var(--red-text);background:var(--red-bg);border:1px solid var(--red-bd);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700;white-space:nowrap}
+.maybe{color:var(--amber-text);background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700;white-space:nowrap}
+.tag-g{background:var(--green-bg);color:var(--green-text);display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.tag-a{background:var(--amber-bg);color:var(--amber-text);display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.script{background:var(--blue-bg);border-left:3px solid var(--blue2);border-radius:0 8px 8px 0;padding:12px 14px;margin:7px 0}
+.script-lbl{font-size:10px;font-weight:700;color:var(--blue2);letter-spacing:.06em;margin-bottom:5px}
+.script-txt{font-size:12.5px;line-height:1.9}
+.script-txt b{color:var(--navy);font-weight:700}
+.script-txt em{font-style:normal;color:var(--blue);font-weight:700}
+.script-note{font-size:11px;color:var(--muted);margin-top:7px;padding:6px 10px;background:rgba(0,0,0,.03);border-radius:6px;line-height:1.65}
+.ssub{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:10px 0 7px}
+.flow-step{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.flow-step:last-child{padding-bottom:0}
+.flow-step::before{content:'';position:absolute;left:14px;top:29px;bottom:0;width:1px;background:var(--border)}
+.flow-step:last-child::before{display:none}
+.flow-num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.flow-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-bottom:2px}
+.flow-title{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.flow-desc{font-size:12px;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:2px 10px;font-size:11px;color:var(--muted)}
+.obj-item{border-radius:8px;border:1px solid var(--border);overflow:hidden;margin-bottom:8px}
+.obj-item:last-child{margin-bottom:0}
+.obj-q{background:var(--red-bg);padding:9px 12px;font-size:12px;font-weight:700;color:var(--red-text);display:flex;gap:6px;align-items:flex-start}
+.obj-qb{background:var(--red-text);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;flex-shrink:0;margin-top:1px}
+.obj-a{padding:9px 12px;font-size:12px;line-height:1.75;display:flex;gap:6px;align-items:flex-start}
+.obj-ab{background:var(--blue);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;flex-shrink:0;margin-top:1px}
+.obj-a b{color:var(--navy);font-weight:700}
+.quote{background:var(--navy);color:#fff;border-radius:8px;padding:14px 18px;margin:10px 0}
+.quote-lbl{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-bottom:5px}
+.quote-txt{font-size:13px;line-height:1.9}
+.quote-txt b{color:var(--gold)}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac{background:var(--bg);border-radius:8px;border:1px solid var(--border);padding:12px}
+.ac-num{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.05em;margin-bottom:4px}
+.ac-title{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.ac-desc{font-size:11.5px;line-height:1.7}
+.ac-desc b{color:var(--blue);font-weight:700}
+.kard{background:var(--bg);border-radius:8px;border:1px solid var(--border);padding:12px}
+.kard-lbl{font-size:10px;font-weight:700;letter-spacing:.05em;margin-bottom:5px}
+.kard-txt{font-size:12px;line-height:1.75}
+.warn{margin-top:10px;padding:9px 12px;background:var(--red-bg);border-radius:8px;font-size:11.5px;color:var(--red-text);border:1px solid var(--red-bd)}
+
+/* ── 08専用：提案スクリプト ── */
+.ps-block{border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px}
+.ps-block:last-child{margin-bottom:0}
+.ps-hd{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.ps-type{background:var(--gold);color:var(--navy);font-size:9px;font-weight:700;padding:2px 9px;border-radius:20px;flex-shrink:0}
+.ps-title{font-size:12px;font-weight:700}
+.ps-body{padding:14px 16px;background:var(--white)}
+.ps-axis{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+.phase{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start}
+.phase:last-child{margin-bottom:0}
+.phase-tag{flex-shrink:0;font-size:9px;font-weight:700;padding:3px 8px;border-radius:4px;margin-top:2px;white-space:nowrap}
+.phase-tag.open{background:#e8f0f8;color:#1a3a5c}
+.phase-tag.hear{background:var(--amber-bg);color:var(--amber-text)}
+.phase-tag.prop{background:var(--blue-bg);color:var(--blue2)}
+.phase-tag.close{background:var(--green-bg);color:var(--green-text)}
+.phase-tag.obj{background:var(--red-bg);color:var(--red-text)}
+.phase-txt{font-size:12.5px;line-height:1.9}
+.phase-txt b{color:var(--navy);font-weight:700}
+.phase-txt em{font-style:normal;color:var(--blue);font-weight:700}
+.phase-note{font-size:10.5px;color:var(--muted);margin-top:4px;font-style:italic}
+
+.footer{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 4px}
+@media(max-width:580px){.banner{flex-direction:column}.action-grid{grid-template-columns:1fr}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<div class="wrap">
+
+<div class="banner">
+  <div>
+    <div class="banner-badge">掘り起こし架電シート｜ジョブリー建設</div>
+    <div class="banner-title">ケイアイスター不動産起点の掘り起こし</div>
+    <div class="banner-sub">住宅施工管理経験者・建築施工管理経験者への掘り起こしに使用</div>
+  </div>
+  <div class="banner-right">
+    <div class="bchip"><span class="bchip-val">年休115日</span><span class="bchip-lbl">日祝＋シフト</span></div>
+    <div class="bchip"><span class="bchip-val">月給25万〜</span><span class="bchip-lbl">経験者優遇</span></div>
+    <div class="bchip"><span class="bchip-val">残業20h程度</span><span class="bchip-lbl">定時退社多数</span></div>
+    <div class="bchip"><span class="bchip-val">東証プライム</span><span class="bchip-lbl">34期連続増収</span></div>
+  </div>
+</div>
+
+<!-- 01 -->
+<details open>
+  <summary>
+    <div class="sec-icon" style="background:#e8f0f8;color:#1a3a5c">01</div>
+    <span class="sec-title">誰に電話するか　〜掘り起こし対象者の定義〜</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <table class="matrix">
+      <thead><tr><th>対象タイプ</th><th>現職の状況</th><th>転職理由の仮説</th><th>刺さる訴求ポイント</th><th>優先度</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tbadge" style="background:#ddeeff;color:#1a3a5c">Aタイプ</span><br><b>戸建・分譲住宅の施工管理経験者</b></td><td>工務店・ハウスメーカー在籍<br>休日・残業に不満あり</td><td>働き方を整えたいがキャリアは活かしたい</td><td>残業20h程度・日祝休み<br>東証プライム上場の安定基盤</td><td><span class="tag-g">最優先</span></td></tr>
+        <tr><td><span class="tbadge" style="background:#e8f4fd;color:#1b4f8a">Bタイプ</span><br><b>未経験・第二新卒・異業種</b></td><td>建設現場作業員・職人系<br>または異業種だが建築関心あり</td><td>施工管理職に挑戦したい<br>キャリアチェンジを考えている</td><td>未経験歓迎・充実した研修制度<br>成長企業で早期キャリアアップ</td><td><span class="tag-g">高優先</span></td></tr>
+        <tr><td><span class="tbadge" style="background:#fff3cd;color:#7a5200">Cタイプ</span><br><b>非上場・中小の施工管理経験者</b></td><td>中小工務店・非上場建設会社<br>安定性・制度面に不安</td><td>腰を据えられる大手に移りたい<br>福利厚生を整えたい</td><td>東証プライム上場・全国展開<br>34期連続増収の安定基盤</td><td><span class="tag-a">中優先</span></td></tr>
+        <tr><td><span class="tbadge" style="background:#fde8e8;color:#9b1c1c">Dタイプ</span><br><b>年収アップ・キャリアアップ希望者</b></td><td>施工管理経験あり<br>年収が伸び悩んでいる</td><td>頑張りを正当に評価してほしい<br>年齢・社歴関係なく評価されたい</td><td>年齢・社歴不問の成果評価制度<br>経験者は前年収保証あり</td><td><span class="tag-a">中優先</span></td></tr>
+      </tbody>
+    </table>
+    <div class="warn">外し対象：RC・S造ゼネコン専門で戸建・分譲住宅経験なし、かつ転職意向が全くない方は今回の求人とのマッチ度が低い。他求人を検討。</div>
+  </div>
+</details>
+
+<!-- 02 -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:var(--blue-bg);color:var(--blue)">02</div>
+    <span class="sec-title">一言目トーク　〜転職理由の仮説に合わせて選ぶ〜</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <div class="ssub">Aタイプ向け｜働き方改善軸</div>
+    <div class="script"><div class="script-lbl">一言目スクリプト</div><div class="script-txt">「○○さん、突然のご連絡失礼します。ジョブリー建設の△△と申します。今日ご連絡したのは、○○さんの<b>施工管理のご経験を活かせるポジション</b>で、大手不動産会社の求人をお伝えしたくて。<em>東証プライム上場・34期連続増収のケイアイスター不動産</em>で、<b>残業は月20時間程度・日祝定休</b>という環境が整っています。今の職場の休日や残業まわりで、少し気になっていることはありますか？2〜3分だけよろしいですか？」</div></div>
+    <div class="ssub" style="margin-top:12px">Bタイプ向け｜未経験・キャリアチェンジ軸</div>
+    <div class="script"><div class="script-lbl">一言目スクリプト</div><div class="script-txt">「○○さん、ジョブリー建設の△△です。今日ご連絡したのは、<b>施工管理が未経験でも応募できる求人</b>をご案内したくて。ケイアイスター不動産という東証プライム上場の住宅会社で、研修が充実していて<em>入社後に現場でしっかり育ててもらえる環境</em>です。<b>施工管理への転身に興味はありますか？</b>情報収集ベースでも全然構いません。」</div></div>
+    <div class="ssub" style="margin-top:12px">Cタイプ向け｜安定・環境軸</div>
+    <div class="script"><div class="script-lbl">一言目スクリプト</div><div class="script-txt">「○○さん、ジョブリー建設の△△と申します。今日ご連絡したのは、<b>東証プライム上場・創業以来34期連続増収のケイアイスター不動産</b>の施工管理ポジションをご紹介したかったからです。<em>今の会社の将来性や安定性について、何か気になっていることはありますか？</em>」</div></div>
+    <div class="ssub" style="margin-top:12px">Dタイプ向け｜年収・評価軸</div>
+    <div class="script"><div class="script-lbl">一言目スクリプト</div><div class="script-txt">「○○さん、ジョブリー建設の△△です。施工管理の経験をお持ちとのことで連絡しました。ケイアイスター不動産は<b>年齢・社歴関係なく成果で評価される会社</b>で、<b>経験者は前年収保証の制度</b>もあります。<em>今の職場で、頑張りが年収に反映されていないと感じることはありますか？</em>」</div></div>
+    <div class="quote" style="margin-top:12px"><div class="quote-lbl">共通の締め方</div><div class="quote-txt">「<b>詳細条件や具体的な仕事内容も含めて、一度だけお話しできませんか。</b>面談は1時間程度、オンラインでも対応しています。情報収集ベースでも全然構いません。今週か来週、ご都合のよい時間はありますか？」</div></div>
+  </div>
+</details>
+
+<!-- 03 -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:#fff3cd;color:#7a5200">03</div>
+    <span class="sec-title">架電中のヒアリングフロー　〜聞く順番と目的〜</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <div class="flow-step"><div class="flow-num">1</div><div style="flex:1;padding-top:3px"><div class="flow-label">STEP 1｜現職確認</div><div class="flow-title">施工管理経験の有無と案件種別を確認</div><div class="flow-desc">「今の担当案件はどんな建物ですか？戸建・分譲住宅が中心ですか？」<br><b>→ 施工管理経験なし → 未経験歓迎ポジションとして提案。Bタイプ軸に切り替え。</b></div><div class="chips"><div class="chip">戸建</div><div class="chip">分譲住宅</div><div class="chip">注文住宅</div><div class="chip">マンション</div><div class="chip">未経験</div></div></div></div>
+    <div class="flow-step"><div class="flow-num">2</div><div style="flex:1;padding-top:3px"><div class="flow-label">STEP 2｜スペック確認</div><div class="flow-title">資格と現在の年収帯を把握</div><div class="flow-desc">「資格はお持ちですか？建築施工管理技士などはいかがでしょうか？」「差し支えなければ現在の年収帯も聞かせてもらえますか？」<br><b>→ 経験者かつ年収が低い場合 → Dタイプ軸の年収アップ訴求へ。</b></div></div></div>
+    <div class="flow-step"><div class="flow-num">3</div><div style="flex:1;padding-top:3px"><div class="flow-label">STEP 3｜不満軸の特定</div><div class="flow-title">現職の「どこが引っかかっているか」を一つに絞る</div><div class="flow-desc">「今の職場で、もし一つだけ変えられるとしたら何を変えたいですか？」<br><b>→ 休日・残業・年収・安定性・スケールのどれかに特定してから訴求ポイントを組み立て直す。</b></div><div class="chips"><div class="chip">休日・残業</div><div class="chip">年収・評価</div><div class="chip">安定性</div><div class="chip">仕事の規模</div><div class="chip">研修・育成</div></div></div></div>
+    <div class="flow-step"><div class="flow-num">4</div><div style="flex:1;padding-top:3px"><div class="flow-label">STEP 4｜温度感確認</div><div class="flow-title">転職の本気度と意思決定の軸を把握</div><div class="flow-desc">「転職については今どのくらい前向きに考えていますか？」<br><b>→ 情報収集ベースでも「一度お話だけ」で面談獲得へつなぐ。</b></div></div></div>
+    <div class="flow-step"><div class="flow-num">5</div><div style="flex:1;padding-top:3px"><div class="flow-label">STEP 5｜面談打診</div><div class="flow-title">その場で日程候補を2〜3個出して押さえる</div><div class="flow-desc">「せっかくですので、一度だけ詳しくお話しできませんか。1時間程度、オンラインでも対応しています。今週・来週でご都合はありますか？」<br><b>→ 先に候補日を出す。「検討します」の場合は次の連絡日時を確約して終わる。</b></div></div></div>
+  </div>
+</details>
+
+<!-- 04 -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:var(--red-bg);color:var(--red-text)">04</div>
+    <span class="sec-title">よくある懸念と切り返しトーク</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <div class="obj-item"><div class="obj-q"><span class="obj-qb">懸念</span>ケイアイスター不動産って知らないんですが、大きい会社ですか？</div><div class="obj-a"><span class="obj-ab">返し</span><span><b>東証プライム上場</b>で、日本全体約382万社のうち上位0.04%のみが該当するプライム市場に上場している会社です。<b>創業以来34期連続増収</b>で、2026年3月期の売上高は約3,939億円。年間9,000棟以上を販売する大手住宅会社です。</span></div></div>
+    <div class="obj-item"><div class="obj-q"><span class="obj-qb">懸念</span>今すぐ転職するつもりはない</div><div class="obj-a"><span class="obj-ab">返し</span><span>転職を急いでほしいわけではないんです。<b>今日ご連絡したのは、条件が重なるタイミングが今だから</b>です。<b>「良い情報があったときだけ教えてほしい」という方も多い</b>ので、まず30分だけ話だけ聞いていただけませんか？</span></div></div>
+    <div class="obj-item"><div class="obj-q"><span class="obj-qb">懸念</span>施工管理の経験がほとんどないんですが</div><div class="obj-a"><span class="obj-ab">返し</span><span>ケイアイスター不動産は<b>未経験・第二新卒も歓迎している求人</b>です。入社後の研修制度が充実しており、現場でしっかり育ててもらえる環境が整っています。</span></div></div>
+    <div class="obj-item"><div class="obj-q"><span class="obj-qb">懸念</span>ハウスメーカーより工事規模が小さそうで…</div><div class="obj-a"><span class="obj-ab">返し</span><span>分譲住宅が中心ではありますが、<b>年間9,000棟超を管理する規模感</b>があります。数・スピード・多様なエリアという点で施工管理としての経験の幅が広がります。注文住宅や収益物件など<b>多角的な案件</b>にも関われます。</span></div></div>
+    <div class="obj-item"><div class="obj-q"><span class="obj-qb">懸念</span>年収が上がるかどうか不安</div><div class="obj-a"><span class="obj-ab">返し</span><span><b>経験者採用の場合は前職年収保証の制度</b>があります。年収が下がるリスクなく転職できます。まず面談で現職年収と照らし合わせて確認してみましょう。</span></div></div>
+    <div class="obj-item"><div class="obj-q"><span class="obj-qb">懸念</span>勤務地が合うかわからない</div><div class="obj-a"><span class="obj-ab">返し</span><span>関東全域（1都6県）をはじめ全国20以上のエリアに展開しています。<b>居住地に合わせて勤務地を最大限考慮してもらえる制度</b>があります。お住まいのエリアを教えていただければすぐ確認します。</span></div></div>
+  </div>
+</details>
+
+<!-- 05 -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:var(--green-bg);color:var(--green)">05</div>
+    <span class="sec-title">架電後の判断基準　〜提案を進めるか否かの見極め〜</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <table class="matrix">
+      <thead><tr><th>確認項目</th><th>GO（提案継続）</th><th>HOLD（他求人を検討）</th></tr></thead>
+      <tbody>
+        <tr><td>施工管理経験 or 建設関連経験</td><td><span class="hit">あり（戸建・住宅系）or 未経験でも意欲あり</span></td><td><span class="miss">完全に別業界で建設に関心なし</span></td></tr>
+        <tr><td>勤務地</td><td><span class="hit">関東・全国主要エリアに対応可</span></td><td><span class="miss">対応エリア外かつ転居不可</span></td></tr>
+        <tr><td>現職の不満軸</td><td><span class="hit">休日・残業・年収・安定性のいずれかあり</span></td><td><span class="miss">特に不満なし・転職意向ゼロ</span></td></tr>
+        <tr><td>転職温度感</td><td><span class="hit">情報収集中 / 良い案件があれば動く</span></td><td><span class="maybe">今すぐ必ず転職 → 他の選択肢も同時に並走</span></td></tr>
+        <tr><td>大手・上場企業への関心</td><td><span class="hit">安定基盤・規模感を重視している</span></td><td><span class="maybe">中小・独立系を強く希望 → 他求人で対応</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<!-- 06 -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:#e8f0f8;color:#1a3a5c">06</div>
+    <span class="sec-title">架電後の次アクション</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <div class="action-grid">
+      <div class="ac"><div class="ac-num">STEP 01｜当日中</div><div class="ac-title">面談日程の確定 or 再架電予約</div><div class="ac-desc">架電中に面談日程が決まらなかった場合は<b>「今週中に候補日程を送る」</b>と約束し当日中にメッセージを送る。返信がなければ翌日17〜19時に再架電。</div></div>
+      <div class="ac"><div class="ac-num">STEP 02｜面談前</div><div class="ac-title">転職軸を整理して面談に臨む</div><div class="ac-desc">架電で把握した「不満軸」を起点に、<b>「なぜケイアイスター不動産がその軸に刺さるか」</b>を1〜2文で言語化してから面談へ。</div></div>
+      <div class="ac"><div class="ac-num">STEP 03｜面談当日</div><div class="ac-title">転職理由と求人特徴を接続する提案</div><div class="ac-desc">08の提案スクリプトを活用し、<b>求職者の転職理由に紐づけた文脈接続型</b>の提案を行う。求人票の羅列にならないよう注意。</div></div>
+      <div class="ac"><div class="ac-num">STEP 04｜面談後</div><div class="ac-title">面接意思の確認と懸念の吸い上げ</div><div class="ac-desc">面談後24時間以内に連絡。「正直なところどうでしたか？」で懸念を引き出し、<b>応募 / 見送り / 継続検討</b>を明確にする。</div></div>
+    </div>
+  </div>
+</details>
+
+<!-- 07 -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:var(--blue-bg);color:var(--blue)">07</div>
+    <span class="sec-title">ケイアイスター不動産の強み・メリット詳細　〜CA知識として押さえておく〜</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+    <div class="ssub">A｜ビジネスモデルの強み</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:14px">
+      <div class="kard"><div class="kard-lbl" style="color:var(--blue2)">34期連続増収・東証プライム上場</div><div class="kard-txt">1990年創業から一度も減収なし。2026年3月期売上高約3,939億円（前期比15%増）。プライム市場上場は日本全企業の上位0.04%のみ。安定性の根拠として明確に伝えられる。</div></div>
+      <div class="kard"><div class="kard-lbl" style="color:var(--blue2)">年間9,000棟超・全国展開</div><div class="kard-txt">分譲住宅事業を中心に年間9,000棟以上を販売。関東全域から福岡・愛知・静岡・宮城・兵庫と全国20以上のエリアに展開。スケールメリットで価格競争力がある。</div></div>
+      <div class="kard"><div class="kard-lbl" style="color:var(--blue2)">多角的な事業展開</div><div class="kard-txt">分譲・注文・中古買取再販・アパート収益物件・仲介・リフォーム・海外住宅事業と幅広く展開。景気変動に強い複合収益構造。</div></div>
+    </div>
+    <div class="ssub">B｜働き方の強み</div>
+    <table class="matrix" style="margin-bottom:14px">
+      <thead><tr><th>比較軸</th><th>一般的な住宅施工管理求人</th><th>ケイアイスター不動産</th><th>差分・補足</th></tr></thead>
+      <tbody>
+        <tr><td>休日</td><td><span class="maybe">土曜出勤が多い</span></td><td><span class="hit">日祝定休＋週休2日制</span></td><td>年間休日115日。大型連休も年3回取得可。</td></tr>
+        <tr><td>残業時間</td><td><span class="miss">月40〜60h台も多い</span></td><td><span class="hit">月20h程度</span></td><td>「ほとんどの人が定時で上がっている」口コミあり。</td></tr>
+        <tr><td>企業規模・安定性</td><td><span class="maybe">中小・非上場が多い</span></td><td><span class="hit">東証プライム上場・34期連続増収</span></td><td>売上高約3,939億円（2026年3月期）。</td></tr>
+        <tr><td>未経験受け入れ</td><td><span class="maybe">経験者のみが多い</span></td><td><span class="hit">未経験歓迎・研修制度充実</span></td><td>第二新卒・異業種転職者も採用実績あり。</td></tr>
+        <tr><td>前年収保証</td><td><span class="maybe">なしが多い</span></td><td><span class="hit">経験者は前年収保証あり</span></td><td>転職リスクを下げる制度。年収交渉のしやすさにつながる。</td></tr>
+      </tbody>
+    </table>
+    <div class="ssub">C｜処遇・制度の細目</div>
+    <table class="matrix">
+      <thead><tr><th>制度・手当</th><th>内容</th><th>CA活用ポイント</th></tr></thead>
+      <tbody>
+        <tr><td><b>月給（未経験）</b></td><td>月給250,000円〜＋各種手当</td><td>未経験でも月給25万からスタート。現職と比較して差額を伝える。</td></tr>
+        <tr><td><b>年収（経験者）</b></td><td>600〜1,000万円</td><td>現職年収との差分を計算して伝える。前年収保証とセットで訴求。</td></tr>
+        <tr><td><b>前年収保証</b></td><td>経験者は前職年収を保証</td><td>「とりあえず話を聞く」のハードルを下げる訴求に使える。</td></tr>
+        <tr><td><b>資格手当</b></td><td>不動産関連資格に手当あり</td><td>宅建・施工管理技士など資格保有者への評価が明確。</td></tr>
+        <tr><td><b>各種休暇制度</b></td><td>ハネムーン休暇・リフレッシュ休暇あり</td><td>中小にはない制度。ライフイベントを見据えた候補者への訴求ポイント。</td></tr>
+        <tr><td><b>勤務地考慮制度</b></td><td>居住地・募集状況に合わせて最大限考慮</td><td>全国展開ゆえの強み。「今住んでいる場所から通えるか」の不安を先に解消できる。</td></tr>
+        <tr><td><b>育児・産休制度</b></td><td>育児短時間措置・産前産後休暇・育児休業</td><td>新・ダイバシティ経営企業100選に選出。長期就業を考える候補者への安心材料。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<!-- 08 ★新規 提案スクリプト -->
+<details>
+  <summary>
+    <div class="sec-icon" style="background:#1a3a5c;color:#fff">08</div>
+    <span class="sec-title">面談提案スクリプト　〜転職理由別・そのまま話せる完全版〜</span>
+    <span class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5L7 9L11 5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="sec-bd">
+
+    <div style="background:var(--blue-bg);border-left:3px solid var(--blue2);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:16px;font-size:12px;line-height:1.8">
+      このスクリプトは<b>面談当日の提案パート</b>で使う。ヒアリングで特定した求職者の「転職理由（不満軸）」に合わせて1パターンを選び、そのまま話す。<br>
+      <b>共通鉄則：求人票を読み上げない。「○○さんの状況だから、この会社が合う」という文脈でつなぐ。</b>
+    </div>
+
+    <!-- Aタイプ：休日・残業改善軸 -->
+    <div class="ps-block">
+      <div class="ps-hd">
+        <span class="ps-type">Aタイプ</span>
+        <span class="ps-title">転職理由：休日が少ない・残業が多い・プライベートを犠牲にしている</span>
+      </div>
+      <div class="ps-body">
+        <div class="ps-axis">訴求の核：「施工管理なのに残業20h・日祝休み」という異例の働き方</div>
+        <div class="phase"><span class="phase-tag open">つかみ</span><div><div class="phase-txt">「○○さん、今の職場って休日はどんな感じですか？土曜は出ていること多いですか？」</div><div class="phase-note">→ 現状の確認。「そうなんです」と答えたら次へ。</div></div></div>
+        <div class="phase"><span class="phase-tag hear">深堀り</span><div><div class="phase-txt">「それが続いていると、プライベートや家族との時間、けっこう削られますよね。<b>もし働き方を変えるとしたら、どういう状態が理想ですか？</b>」</div><div class="phase-note">→ 理想像を言葉にさせることで、提案の布石を打つ。</div></div></div>
+        <div class="phase"><span class="phase-tag prop">提案</span><div><div class="phase-txt">「○○さんがおっしゃった『土日はしっかり休みたい・残業を減らしたい』という点で、今日ご紹介したいのがケイアイスター不動産です。<em>施工管理で日祝定休・残業月20時間程度</em>というのは、正直かなり珍しい水準です。<b>なぜこれが実現できているかというと</b>、年間9,000棟超という圧倒的なスケールで業務を標準化しているからです。ひとりの担当者に仕事が集中しにくい体制が整っています。」</div></div></div>
+        <div class="phase"><span class="phase-tag prop">補強</span><div><div class="phase-txt">「しかも東証プライム上場・34期連続増収という安定した会社なので、<b>働き方を整えながらキャリアを積める環境</b>があります。施工管理の経験をしっかり活かしながら、プライベートも大切にできる。○○さんが理想とした状態に近いと思うんですが、どう感じますか？」</div></div></div>
+        <div class="phase"><span class="phase-tag close">クロージング</span><div><div class="phase-txt">「一度選考に進んでみて、実際に現場の雰囲気や詳しい条件を直接確認してみませんか。面接は情報収集の場と思ってもらって大丈夫です。まず書類を出してみましょう。」</div></div></div>
+        <div class="phase"><span class="phase-tag obj">懸念返し</span><div><div class="phase-txt">「残業本当に20hなんですか」と言われたら→<b>「求人票に明示している水準なので、実態と大きく乖離があれば問題になります。面接でそのまま確認しちゃいましょう。むしろ聞いてもらうのが一番確実です。」</b></div></div></div>
+      </div>
+    </div>
+
+    <!-- Bタイプ：未経験・キャリアチェンジ軸 -->
+    <div class="ps-block">
+      <div class="ps-hd">
+        <span class="ps-type">Bタイプ</span>
+        <span class="ps-title">転職理由：施工管理に挑戦したい・キャリアチェンジしたい・今の仕事に将来性を感じない</span>
+      </div>
+      <div class="ps-body">
+        <div class="ps-axis">訴求の核：「未経験歓迎・研修充実・大手で安心してスタートできる」</div>
+        <div class="phase"><span class="phase-tag open">つかみ</span><div><div class="phase-txt">「○○さん、施工管理に興味を持ったのはどういうきっかけがあったんですか？」</div><div class="phase-note">→ 動機を引き出す。「ものづくりが好き」「現場に関わりたい」などが出てくるはず。</div></div></div>
+        <div class="phase"><span class="phase-tag hear">深堀り</span><div><div class="phase-txt">「未経験で施工管理に飛び込む上で、<b>一番不安に感じていることって何ですか？</b>育成環境か、収入が下がるかどうかか、どちらが気になりますか？」</div><div class="phase-note">→ 不安の種類を2択で絞り込む。育成か収入かによって訴求を変える。</div></div></div>
+        <div class="phase"><span class="phase-tag prop">提案（育成不安の場合）</span><div><div class="phase-txt">「その点でケイアイスター不動産は、<em>未経験歓迎・入社後の研修制度が充実している</em>という点が強みです。年間9,000棟以上を手掛ける会社なので、<b>教育のノウハウと仕組みが整っています</b>。実際に第二新卒や異業種からの転職者が多数活躍しています。一から教えてもらえる環境で、しっかり施工管理のキャリアをスタートできます。」</div></div></div>
+        <div class="phase"><span class="phase-tag prop">提案（収入不安の場合）</span><div><div class="phase-txt">「収入面でいうと、<em>未経験スタートでも月給25万円以上</em>から始められます。東証プライム上場の大手なので、きちんとした給与体系があって、頑張りが評価に反映されやすい環境です。<b>まず安心してスタートできる基盤があります。</b>」</div></div></div>
+        <div class="phase"><span class="phase-tag close">クロージング</span><div><div class="phase-txt">「○○さんの場合、まず一歩踏み出すことが大事だと思うんですよね。面接は選考というより、会社の雰囲気や実際の育成環境を確認する場として活用してください。書類だけ出してみませんか？」</div></div></div>
+      </div>
+    </div>
+
+    <!-- Cタイプ：安定・環境軸 -->
+    <div class="ps-block">
+      <div class="ps-hd">
+        <span class="ps-type">Cタイプ</span>
+        <span class="ps-title">転職理由：会社の安定性・将来性が不安・制度や福利厚生が整っていない</span>
+      </div>
+      <div class="ps-body">
+        <div class="ps-axis">訴求の核：「東証プライム上場・34期連続増収・制度の充実」</div>
+        <div class="phase"><span class="phase-tag open">つかみ</span><div><div class="phase-txt">「○○さんが今の会社で感じている『将来性への不安』って、具体的にどういうところから来ていますか？売上が伸びていないのか、会社の規模が小さいのか、どちらに近いですか？」</div><div class="phase-note">→ 不安の根拠を言語化させることで、解決策の提示がしやすくなる。</div></div></div>
+        <div class="phase"><span class="phase-tag hear">深堀り</span><div><div class="phase-txt">「退職金や社会保険、育休・産休の制度などはちゃんと整っていますか？」</div><div class="phase-note">→ 制度面の不満を引き出す。不満が出たら次の提案でそこに当てる。</div></div></div>
+        <div class="phase"><span class="phase-tag prop">提案</span><div><div class="phase-txt">「そういった不安に対して、ケイアイスター不動産は明確に答えられる会社だと思っています。<em>東証プライム上場・創業以来34期連続増収</em>というのは、単なる数字じゃなくて、どんな経済環境でも成長し続けてきたという実績です。売上高も2026年3月期で約3,939億円と、業界でもトップクラスの規模です。<b>福利厚生も、ハネムーン休暇・リフレッシュ休暇・育児短時間措置など、中小にはない制度が揃っています。</b>」</div></div></div>
+        <div class="phase"><span class="phase-tag prop">補強</span><div><div class="phase-txt">「新・ダイバシティ経営企業100選にも選出されていて、<b>長く安心して働ける環境づくりに本気で取り組んでいる会社</b>だと言えます。○○さんが感じていた不安を、会社の基盤でカバーしてもらえる環境です。」</div></div></div>
+        <div class="phase"><span class="phase-tag close">クロージング</span><div><div class="phase-txt">「一度面接で会社の雰囲気を直接感じてみてください。安定している会社かどうかは、数字だけじゃなく現場の空気でわかります。まず書類を出してみましょう。」</div></div></div>
+      </div>
+    </div>
+
+    <!-- Dタイプ：年収・評価軸 -->
+    <div class="ps-block">
+      <div class="ps-hd">
+        <span class="ps-type">Dタイプ</span>
+        <span class="ps-title">転職理由：頑張りが年収に反映されない・評価制度が不透明・年収が伸び悩んでいる</span>
+      </div>
+      <div class="ps-body">
+        <div class="ps-axis">訴求の核：「年齢・社歴不問の成果評価・前年収保証・経験者は600〜1,000万」</div>
+        <div class="phase"><span class="phase-tag open">つかみ</span><div><div class="phase-txt">「○○さん、今の年収って正直なところ、自分の仕事量・経験に見合っていると感じていますか？」</div><div class="phase-note">→ 直接的に切り込む。「正直微妙です」という答えが出やすい質問。</div></div></div>
+        <div class="phase"><span class="phase-tag hear">深堀り</span><div><div class="phase-txt">「今いくらくらいですか？差し支えなければ教えてください。あと、<b>評価制度で『ここが納得いかない』と感じることはありますか？</b>たとえば年功序列が強いとか、評価基準が曖昧とか。」</div><div class="phase-note">→ 年収の数字を把握することと、評価不満の構造を掘り下げる。</div></div></div>
+        <div class="phase"><span class="phase-tag prop">提案</span><div><div class="phase-txt">「今の年収が○○万円ということであれば、ケイアイスター不動産では<em>前職年収保証の制度がある</em>ので、まず収入が下がるリスクはありません。その上で、<b>年齢・社歴関係なく成果で評価される仕組み</b>があるので、頑張りがきちんと反映されます。経験者の場合、年収600〜1,000万円という実績があります。」</div></div></div>
+        <div class="phase"><span class="phase-tag prop">補強</span><div><div class="phase-txt">「中途入社者が多数活躍していて、他社での経験を正当に評価してほしいという方を積極的に採用しています。<b>今の会社で感じている『頑張りが報われない』という状況は、会社の評価制度の問題である可能性が高い</b>です。環境を変えることで、同じ努力が年収として返ってくる可能性があります。」</div></div></div>
+        <div class="phase"><span class="phase-tag close">クロージング</span><div><div class="phase-txt">「前年収保証があるので、転職してから後悔するリスクは最小限です。まず面接で評価制度の詳細を直接確認してみませんか。書類を出すだけならノーリスクです。」</div></div></div>
+        <div class="phase"><span class="phase-tag obj">懸念返し</span><div><div class="phase-txt">「前年収保証って本当にあるんですか」と言われたら→<b>「面接の場で必ず確認してください、というお伝え仕方をしています。書面で確認できる制度なので、口頭だけで終わらせないようにしましょう。」</b></div></div></div>
+      </div>
+    </div>
+
+    <div class="quote" style="margin-top:4px">
+      <div class="quote-lbl">全タイプ共通｜面談終了時のクロージング</div>
+      <div class="quote-txt">「今日お話しを聞いて、○○さんの状況にはケイアイスター不動産がかなり合っていると感じました。<b>次のステップとして書類選考に進んでみませんか。</b>面接は情報収集の場として活用していただいて構いません。もし選考を通じて『違う』と感じたら、その時点で立ち止めればいい。まず動いてみることが大事です。いかがですか？」</div>
+    </div>
+
+  </div>
+</details>
+
+<div class="footer">ケイアイスター不動産｜掘り起こし架電シート　ジョブリー建設 CA向け</div>
+</div>
